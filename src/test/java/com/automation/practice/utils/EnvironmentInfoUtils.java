@@ -14,7 +14,7 @@ public class EnvironmentInfoUtils {
             allureResultsDir.mkdirs();
 
             File envFile = new File(allureResultsDir, "environment.properties");
-
+//properties
             Properties props = new Properties();
             props.setProperty("Browser", "Chrome");
             props.setProperty("Execution", "Local");
