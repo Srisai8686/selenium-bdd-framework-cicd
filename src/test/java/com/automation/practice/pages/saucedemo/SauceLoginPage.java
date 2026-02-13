@@ -27,8 +27,12 @@ public class SauceLoginPage extends BasePage {
     }
 
     public void openSauceApp(String url) {
+        if (url == null || url.isEmpty()) {
+            throw new RuntimeException("Sauce URL is null or empty. Check config.properties");
+        }
         driver.get(url);
     }
+
 
     public void login(String user, String pass) {
         username.sendKeys(user);

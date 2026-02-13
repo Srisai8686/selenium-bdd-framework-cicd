@@ -1,3 +1,4 @@
+@severity:minor
 @saucedemo @cart
 Feature: Cart Behavior
 

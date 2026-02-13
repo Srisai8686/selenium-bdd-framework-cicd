@@ -1,3 +1,4 @@
+@severity:critical
 @saucedemo @sorting
 Feature: Product Sorting
 

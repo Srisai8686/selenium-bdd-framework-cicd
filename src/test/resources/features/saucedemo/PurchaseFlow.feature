@@ -1,3 +1,4 @@
+@severity:critical
 @saucedemo @checkout
 Feature: Purchase Flow
 

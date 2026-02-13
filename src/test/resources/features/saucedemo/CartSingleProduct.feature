@@ -1,3 +1,5 @@
+
+@severity:blocker
 @saucedemo @cart
 Feature: Single product checkout
 

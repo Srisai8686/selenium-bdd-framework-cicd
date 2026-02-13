@@ -1,3 +1,4 @@
+@severity:blocker
 @saucedemo @e2e
 Feature: Sauce Demo End to End Flow
 

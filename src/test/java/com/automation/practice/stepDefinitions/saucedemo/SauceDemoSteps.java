@@ -3,6 +3,10 @@ package com.automation.practice.stepDefinitions.saucedemo;
 import static org.testng.Assert.assertEquals;
 import static org.testng.Assert.assertTrue;
 
+import io.qameta.allure.Epic;
+import io.qameta.allure.Feature;
+import io.qameta.allure.Severity;
+import io.qameta.allure.SeverityLevel;
 
 import java.util.ArrayList;
 import java.util.Collections;
@@ -24,6 +28,9 @@ import io.cucumber.java.en.Given;
 import io.cucumber.java.en.Then;
 import io.cucumber.java.en.When;
 
+
+@Epic("Sauce Demo Automation")
+@Feature("E-Commerce Purchase Flow")
 public class SauceDemoSteps {
 
     WebDriver driver;
@@ -76,6 +83,7 @@ public class SauceDemoSteps {
         assertTrue(productsPage.isProductsPageDisplayed());
     }
     
+    @Severity(SeverityLevel.BLOCKER)
     @Then("error message should be displayed")
     public void error_message_should_be_displayed() {
         assertTrue(sauceLoginPage.isErrorMessageDisplayed());
@@ -86,6 +94,7 @@ public class SauceDemoSteps {
         productsPage.sortProductsBy(sortOption);
     }
     
+    @Severity(SeverityLevel.NORMAL)
     @Then("products should be sorted correctly by {string}")
     public void products_should_be_sorted_correctly_by(String sortOption) {
     	assertTrue(
@@ -130,13 +139,13 @@ public class SauceDemoSteps {
         user_proceeds_to_checkout();
     }
 
+    @Severity(SeverityLevel.CRITICAL)
     @Then("purchase confirmation message should be displayed")
     public void purchase_confirmation_message_should_be_displayed() {
         order_should_be_placed_successfully();
-        ScreenshotUtils.takeScreenshot(
-        	    "order_success_" + Thread.currentThread().getId()
-        	);
+        
     }
+
 
     @When("user adds the following products to cart")
     public void user_adds_the_following_products_to_cart(io.cucumber.datatable.DataTable dataTable) {
@@ -157,6 +166,7 @@ public class SauceDemoSteps {
         productsPage.goToCart();
     }
     
+    @Severity(SeverityLevel.BLOCKER)
     @Then("all products should be added to the cart")
     public void all_products_should_be_added_to_cart() {
         int expectedCount = productsPage.getAllProductNames().size();
@@ -165,9 +175,7 @@ public class SauceDemoSteps {
         System.out.println("Actual Cart Count: " + actualCount);
 
         assertEquals(actualCount, expectedCount, "Cart count mismatch");
-        ScreenshotUtils.takeScreenshot(
-        	    "all_products_added_" + Thread.currentThread().getId()
-        	);
+        
     }
 
     @When("user navigates to products page")
@@ -175,6 +183,7 @@ public class SauceDemoSteps {
         productsPage.returnToProductsPage();
     }
     
+    @Severity(SeverityLevel.MINOR)
     @Then("cart badge count should be {string}")
     public void cart_badge_count_should_be(String expectedCount) {
 

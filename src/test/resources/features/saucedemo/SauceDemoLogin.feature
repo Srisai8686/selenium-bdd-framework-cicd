@@ -1,3 +1,4 @@
+@severity:critical
 @saucedemo @login
 Feature: Sauce Demo Login
 

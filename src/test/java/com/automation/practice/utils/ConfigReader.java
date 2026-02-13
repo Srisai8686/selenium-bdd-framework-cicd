@@ -1,28 +1,32 @@
 package com.automation.practice.utils;
 
 import java.io.FileInputStream;
+import java.io.IOException;
+import java.io.InputStream;
 import java.util.Properties;
 
 public class ConfigReader {
 
-    private static Properties properties;
+    private static Properties props = new Properties();
 
-    public static Properties getProperties() {
-        if (properties == null) {
-            try {
-                FileInputStream fis = new FileInputStream(
-                    "src/test/resources/config.properties"
-                );
-                properties = new Properties();
-                properties.load(fis);
-            } catch (Exception e) {
-                e.printStackTrace();
+    static {
+        try (InputStream is =
+             ConfigReader.class
+                 .getClassLoader()
+                 .getResourceAsStream("config.properties")) {
+
+            if (is == null) {
+                throw new RuntimeException("config.properties not found in classpath");
             }
+
+            props.load(is);
+
+        } catch (IOException e) {
+            throw new RuntimeException("Failed to load config.properties", e);
         }
-        return properties;
     }
 
     public static String get(String key) {
-        return getProperties().getProperty(key);
+        return props.getProperty(key);
     }
 }

@@ -2,10 +2,14 @@ package com.automation.practice.base;
 
 import java.util.HashMap;
 import java.util.Map;
+import java.util.logging.Level;
+//import java.util.logging.LoggingPreferences;
+import org.openqa.selenium.logging.LoggingPreferences;
 
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.chrome.ChromeDriver;
 import org.openqa.selenium.chrome.ChromeOptions;
+import org.openqa.selenium.logging.LogType;
 
 import io.github.bonigarcia.wdm.WebDriverManager;
 
@@ -25,32 +29,36 @@ public class DriverFactory {
 
             ChromeOptions options = new ChromeOptions();
 
-            // Detect CI environment (GitHub Actions sets CI=true)
+            // 🔹 Detect CI environment (GitHub Actions sets CI=true)
             boolean isCI = "true".equalsIgnoreCase(System.getenv("CI"));
 
             if (isCI) {
-                // REQUIRED FOR CI (Linux)
-                options.addArguments("--headless=new"); // or "--headless"
+                options.addArguments("--headless=new");
                 options.addArguments("--no-sandbox");
                 options.addArguments("--disable-dev-shm-usage");
                 options.addArguments("--disable-gpu");
             }
 
-            // Incognito (avoids saved state & popups)
+            // 🔹 Enable Browser Console Logs
+            LoggingPreferences logPrefs = new LoggingPreferences();
+            logPrefs.enable(LogType.BROWSER, Level.ALL);
+            options.setCapability("goog:loggingPrefs", logPrefs);
+
+            // 🔹 Incognito mode
             options.addArguments("--incognito");
 
-            // Disable password manager
+            // 🔹 Disable password manager
             Map<String, Object> prefs = new HashMap<>();
             prefs.put("credentials_enable_service", false);
             prefs.put("profile.password_manager_enabled", false);
             options.setExperimentalOption("prefs", prefs);
 
-            // Disable browser interruptions
+            // 🔹 Disable browser interruptions
             options.addArguments("--disable-notifications");
             options.addArguments("--disable-infobars");
             options.addArguments("--disable-save-password-bubble");
 
-            //Stability flags
+            // 🔹 Stability flags
             options.addArguments("--no-first-run");
             options.addArguments("--no-default-browser-check");
             options.addArguments("--disable-features=PasswordLeakDetection");
@@ -65,11 +73,10 @@ public class DriverFactory {
 
         webDriver.manage().window().maximize();
 
-        //Thread-safe driver
         driver.set(webDriver);
 
         System.out.println(
-            "Driver started for thread: " + Thread.currentThread().getId()
+                "Driver started for thread: " + Thread.currentThread().getId()
         );
     }
 

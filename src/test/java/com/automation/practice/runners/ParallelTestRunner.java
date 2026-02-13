@@ -13,7 +13,8 @@ import org.testng.annotations.DataProvider;
     plugin = {
         "pretty",
         "html:reports/cucumber-report.html",
-        "json:reports/cucumber.json"
+        "json:reports/cucumber.json",
+        "io.qameta.allure.cucumber7jvm.AllureCucumber7Jvm"
     },
     tags = "@saucedemo",
     monochrome = true
