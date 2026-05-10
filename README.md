@@ -84,6 +84,6 @@ mvn test
 
 ## 👨‍💻 Author
 
-Sri Sai  
+Sri Sai  Kadiyala
 Automation Test Engineer  
 GitHub: https://github.com/Srisai8686
